@@ -18,12 +18,13 @@ from django.urls import include, path
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib.admin.views.decorators import staff_member_required
-from .views import IndexView
+from .views import IndexView, health_check
 from team_fundraising.admin import DonorCsv, DonorYearCsv
 
 
 urlpatterns = [
     path('', IndexView.as_view()),
+    path('healthz/', health_check, name='health_check'),
     path('team_fundraising/', include('team_fundraising.urls')),
 
     # Donation reports in the admin section

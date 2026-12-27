@@ -21,7 +21,7 @@ RUN apt-get update && apt-get install -y \
 # Sharing one environment lets "poetry install" change Poetry's own dependencies
 # while it is running, which can corrupt them.
 RUN python -m venv /opt/poetry \
-    && /opt/poetry/bin/pip install --no-cache-dir poetry
+    && /opt/poetry/bin/pip install --no-cache-dir poetry==2.5.3
 
 # Create the app's virtual environment. Poetry installs into the active
 # environment (VIRTUAL_ENV), and PATH makes "python" and "gunicorn" resolve to it.

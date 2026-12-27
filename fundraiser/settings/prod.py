@@ -78,6 +78,8 @@ SECRET_KEY = get_env_variable('SECRET_KEY')
 DEBUG = read_boolean(os.getenv('DEBUG', 'False'))
 
 ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS', '').split(",") if os.getenv('ALLOWED_HOSTS') else []
+# Railway sends deploy health checks with this hostname
+ALLOWED_HOSTS.append('healthcheck.railway.app')
 CSRF_TRUSTED_ORIGINS = os.getenv('CSRF_TRUSTED_ORIGINS', '').split(",") if os.getenv('CSRF_TRUSTED_ORIGINS') else []
 
 # AWS SES email configuration

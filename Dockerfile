@@ -17,8 +17,17 @@ RUN apt-get update && apt-get install -y \
     gcc \
     && apt-get clean
 
-# Install Poetry
-RUN pip install --no-cache-dir poetry
+# Install Poetry in its own virtual environment, separate from the app's packages.
+# Sharing one environment lets "poetry install" change Poetry's own dependencies
+# while it is running, which can corrupt them.
+RUN python -m venv /opt/poetry \
+    && /opt/poetry/bin/pip install --no-cache-dir poetry
+
+# Create the app's virtual environment. Poetry installs into the active
+# environment (VIRTUAL_ENV), and PATH makes "python" and "gunicorn" resolve to it.
+RUN python -m venv /opt/venv
+ENV VIRTUAL_ENV=/opt/venv
+ENV PATH="/opt/venv/bin:$PATH"
 
 # Copy the project files into the container
 COPY . /app/team_fundraising/
@@ -27,8 +36,7 @@ COPY . /app/team_fundraising/
 COPY entrypoint.sh /app/team_fundraising/entrypoint.sh
 
 # Install dependencies using Poetry
-RUN poetry config virtualenvs.create false \
-    && poetry install --no-interaction --no-ansi
+RUN /opt/poetry/bin/poetry install --no-interaction --no-ansi
 
 # Make the entrypoint script executable
 RUN chmod +x /app/team_fundraising/entrypoint.sh

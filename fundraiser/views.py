@@ -12,7 +12,7 @@ logger = logging.getLogger(__name__)
 def health_check(request: HttpRequest) -> HttpResponse:
     """Return 200 if the app can query the database, otherwise 503.
 
-    Railway calls this after each deploy (see railway.json).
+    Railway calls this after each deploy. The path is set in the Railway service settings.
     """
     try:
         with connection.cursor() as cursor:
